@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TopUp Hub – Games, Top-ups &amp; Subscriptions</title>
+<meta name="claude:search" content="A colourful digital goods store demo with animated hero, search, and a cart. Buy PC and mobile games, game top-ups (diamonds, UC, points) and streaming subscriptions like Netflix and Spotify. Neon gaming marketplace look with light and dark themes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f3ff;--card:#fff;--text:#16132b;--mute:#6b6a85;--line:#e3e0f5;--acc:#7c4dff;--acc2:#ff4d8d;--acc3:#18c5ff;--head:rgba(255,255,255,.85);--glow:0 10px 30px rgba(124,77,255,.2);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0818;--card:#14112b;--text:#f1eeff;--mute:#a19fc4;--line:#2a2650;--head:rgba(10,8,24,.85);--glow:0 10px 36px rgba(124,77,255,.4)}}
+:root[data-theme="dark"]{--bg:#0a0818;--card:#14112b;--text:#f1eeff;--mute:#a19fc4;--line:#2a2650;--head:rgba(10,8,24,.85);--glow:0 10px 36px rgba(124,77,255,.4)}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--head);backdrop-filter:blur(12px)}
+button{font:inherit;cursor:pointer;color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:31;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 20px;background:var(--head);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font-weight:900;font-size:21px;letter-spacing:-.5px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hr{display:flex;gap:8px;align-items:center}
+.ib{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;font-weight:700}
+.cartbtn{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;border:0;border-radius:12px;padding:9px 16px;font-weight:700;box-shadow:var(--glow)}
+.hero{position:relative;overflow:hidden;text-align:center;padding:70px 20px 56px}
+.hero::before,.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(80px);opacity:.45;z-index:0;animation:fl 9s ease-in-out infinite alternate}
+.hero::before{background:var(--acc);left:-120px;top:-120px}
+.hero::after{background:var(--acc2);right:-120px;bottom:-160px;animation-delay:-4s}
+@keyframes fl{to{transform:translate(60px,40px) scale(1.2)}}
+.hero>*{position:relative;z-index:1}
+.pill{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;margin-bottom:16px}
+.hero h1{margin:0 auto 12px;max-width:760px;font-size:clamp(32px,7vw,60px);line-height:1.05;letter-spacing:-1.5px}
+.hero h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:540px;margin:0 auto 24px;color:var(--mute);font-size:18px}
+.cta{display:inline-block;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;border:0;border-radius:14px;padding:14px 28px;font-weight:800;font-size:16px;box-shadow:var(--glow);text-decoration:none}
+.trust{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.trust span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px;font-weight:600}
+.mq{overflow:hidden;border-block:1px solid var(--line);background:var(--card);padding:12px 0}
+.mt{display:flex;gap:40px;width:max-content;animation:mq 28s linear infinite;font-weight:800;color:var(--mute);white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+section.w{max-width:1040px;margin:auto;padding:46px 20px 0}
+h2.t{font-size:28px;margin:0 0 6px;letter-spacing:-.5px}
+.sub{color:var(--mute);margin:0 0 20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab,.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 18px;font-weight:700}
+.tab.on{background:linear-gradient(90deg,var(--acc),var(--acc2));border-color:transparent;color:#fff;box-shadow:var(--glow)}
+.chips{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.chip{padding:6px 14px;font-size:14px}
+.chip.on{background:var(--acc3);border-color:var(--acc3);color:#04202b}
+.sr{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;margin-bottom:16px}
+.note{color:var(--mute);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.card{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--glow);border-color:var(--acc)}
+.art{height:96px;border-radius:12px;display:grid;place-items:center;font-size:46px;margin-bottom:10px;background:linear-gradient(135deg,var(--a),var(--b))}
+.card b{display:block}
+.card small{color:var(--mute)}
+.tag{position:absolute;top:18px;left:18px;z-index:1;background:#0009;color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:2px 9px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.fc .ico{font-size:32px}
+.fc h3{margin:8px 0 4px}
+.fc p{margin:0;color:var(--mute);font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--mute);margin:8px 0 0}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:50px 20px 30px}
+#veil{position:fixed;inset:0;background:#0008;backdrop-filter:blur(3px);z-index:40;display:none}
+#veil.on{display:block}
+#modal{position:fixed;left:50%;top:50%;width:min(460px,calc(100% - 28px));max-height:86%;overflow:auto;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;transition:.2s;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;z-index:50}
+#modal.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+.mh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.mh .art{width:64px;height:64px;font-size:32px;margin:0}
+.x{margin-left:auto;background:none;border:0;font-size:22px}
+.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:14px 0}
+.pack{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:11px 6px;text-align:center}
+.pack.on{border-color:var(--acc);box-shadow:var(--glow)}
+.pack b{display:block;font-size:14px}
+.pack span{color:var(--mute);font-size:14px}
+label{display:block;font-size:14px;font-weight:700;margin:12px 0 4px}
+input,select{width:100%;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+.add{margin-top:14px;width:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;border:0;border-radius:14px;padding:13px;font-weight:800}
+.err{color:#e5383b;font-size:14px;min-height:18px;margin-top:6px}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(390px,100%);background:var(--card);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .25s;z-index:50;display:flex;flex-direction:column;padding:18px;padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+#drawer.on{transform:none}
+.lines{flex:1;overflow:auto}
+.line{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.line small{display:block;color:var(--mute)}
+.rm{background:none;border:0;color:#e5383b}
+.total{display:flex;justify-content:space-between;font-weight:900;font-size:19px;margin:12px 0}
+.done{text-align:center;padding:30px 6px}
+.done .ico{font-size:56px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;transition:.25s;background:var(--text);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;z-index:60;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.qrbox{display:inline-block;background:#fff;padding:12px;border-radius:14px;margin-top:14px;min-height:50px;color:#333}
+.trk{display:flex;gap:10px;margin-bottom:16px}
+.trk input{flex:1}
+.oc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.oh{display:flex;justify-content:space-between}
+.oc small{display:block;color:var(--mute);margin:2px 0 8px}
+.steps{display:flex;gap:6px;margin:12px 0}
+.st{flex:1;text-align:center;font-size:12px;color:var(--mute)}
+.st i{display:grid;place-items:center;width:28px;height:28px;margin:0 auto 4px;border-radius:50%;border:2px solid var(--line);font-style:normal;font-weight:800;background:var(--bg)}
+.st.on{color:var(--text)}
+.st.on i{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:#fff}
+.ms{margin:0 0 8px;font-weight:700}
+.ml{display:inline-block;margin-right:10px;font-size:14px;font-weight:700;color:var(--acc);text-decoration:none}
+#adm{position:fixed;inset:0;z-index:55;background:var(--bg);overflow:auto;display:none;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+#adm.on{display:block}
+.aw{max-width:1040px;margin:auto;padding:20px}
+.ahd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.ahd h2{margin:0}
+.alog{max-width:340px;margin:12vh auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat small{display:block;color:var(--mute)}
+.stat b{font-size:24px}
+.tw{overflow-x:auto;margin-bottom:20px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:14px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-size:12px;text-transform:uppercase}
+.apr{width:110px;padding:7px}
+.ast{width:auto;padding:7px}
+.prow{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.prow input{margin:0}
+.prow .pn{flex:1;min-width:0}
+.prow .pp{width:120px;flex:none}
+.art .pimg{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.pimg{width:28px;height:28px;object-fit:cover;border-radius:6px;vertical-align:middle}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">⚡ TopUp Hub</div>
+  <div class="hr">
+    <a class="ib" href="#track" style="text-decoration:none;color:inherit">📦 Track</a>
+    <button class="ib" id="theme" aria-label="Toggle theme">🌙</button>
+    <button class="cartbtn" id="cartbtn">🛒 Cart · <span id="cnt">0</span></button>
+  </div>
+</header>
+
+<div class="hero">
+  <span class="pill">🎉 Instant delivery · 24/7</span>
+  <h1>Level up with <span>games, top-ups &amp; subscriptions</span></h1>
+  <p>Buy PC and mobile games, top up your favourite title, or grab Netflix and more, all in one place.</p>
+  <a class="cta" href="#shop">Start shopping →</a>
+  <div class="trust"><span>⚡ Fast delivery</span><span>🔒 Secure checkout</span><span>💬 Friendly support</span></div>
+</div>
+
+<div class="mq"><div class="mt" id="mt"></div></div>
+
+<section class="w" id="shop">
+  <h2 class="t">Shop</h2>
+  <p class="sub">Pick a category or search for anything.</p>
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-t="games">🎮 Game Top-ups</button>
+    <button class="tab" data-t="store">🕹️ Buy Games</button>
+    <button class="tab" data-t="subs">📺 Subscriptions</button>
+  </div>
+  <input class="sr" id="sr" type="search" placeholder="🔍 Search Netflix, Free Fire, Minecraft…">
+  <div id="view"></div>
+</section>
+
+<section class="w">
+  <div id="track"><h2 class="t">Track your order</h2><p class="sub">Enter your order number to see where it is. Orders placed on this device also appear below.</p><div class="trk"><input id="tid" placeholder="Order number, e.g. TH-AB12CD" autocomplete="off"><button class="add" id="tbtn" style="margin:0;width:auto;padding:0 22px">Track</button></div><div id="tres"></div><div id="mine"></div></div>
+</section>
+
+<section class="w">
+  <h2 class="t">Why TopUp Hub?</h2>
+  <p class="sub">A smooth way to buy digital goods.</p>
+  <div class="feat">
+    <div class="fc"><div class="ico">⚡</div><h3>Instant delivery</h3><p>Codes and top-ups arrive straight after payment.</p></div>
+    <div class="fc"><div class="ico">🛡️</div><h3>Safe &amp; secure</h3><p>Protected checkout and official sources only.</p></div>
+    <div class="fc"><div class="ico">🎁</div><h3>Great deals</h3><p>Bundles and discounts on popular packs.</p></div>
+    <div class="fc"><div class="ico">💬</div><h3>Real support</h3><p>Help whenever something goes wrong.</p></div>
+  </div>
+</section>
+
+<section class="w">
+  <h2 class="t">FAQ</h2>
+  <p class="sub">Quick answers.</p>
+  <details><summary>How fast is delivery?</summary><p>Top-ups are sent to your player ID and keys to your email once payment is confirmed.</p></details>
+  <details><summary>Do I need to share my password?</summary><p>No. We only ever need your player ID or email, never your password.</p></details>
+  <details><summary>Can I buy games for mobile?</summary><p>Yes. Use the Buy Games tab and pick the Mobile filter.</p></details>
+</section>
+
+<footer>© TopUp Hub · Demo storefront. All prices are in Nepali rupees (NPR) and are placeholders; no real payment is taken. · <a href="#admin" style="color:inherit">Admin</a></footer>
+
+<div id="adm"></div>
+<div id="veil"></div>
+<div id="modal" role="dialog" aria-modal="true"></div>
+<aside id="drawer" aria-label="Cart">
+  <div class="mh"><h3 style="margin:0">Your cart</h3><button class="x" id="cx" aria-label="Close">×</button></div>
+  <div class="lines" id="lines"></div>
+  <div id="checkout"></div>
+</aside>
+<div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+var D = {
+ games:[
+  {id:'ff',n:'Free Fire',i:'🔥',c:['#ff7a18','#ff3d00'],u:'Diamonds',l:'Player ID',hot:1,p:[['100',1],['310',3],['520',5],['1060',10],['2180',20]]},
+  {id:'pubg',n:'PUBG Mobile',i:'🪖',c:['#f6c453','#c98a00'],u:'UC',l:'Player ID',hot:1,p:[['60',1],['325',5],['660',10],['1800',25],['3850',50]]},
+  {id:'ml',n:'Mobile Legends',i:'⚔️',c:['#4f7bff','#2a2fd1'],u:'Diamonds',l:'User ID (Zone ID)',p:[['86',1.5],['172',3],['257',4.5],['706',12],['2195',35]]},
+  {id:'gi',n:'Genshin Impact',i:'🌸',c:['#6fd3ff','#7a5cff'],u:'Genesis Crystals',l:'UID',p:[['60',1],['330',5],['1090',15],['2240',30],['3880',50]]},
+  {id:'val',n:'Valorant',i:'🎯',c:['#ff4655','#a8112a'],u:'VP',l:'Riot ID',p:[['475',5],['1000',10],['2050',20],['3650',35]]},
+  {id:'cod',n:'COD Mobile',i:'🔫',c:['#7bd957','#1f7a3a'],u:'CP',l:'Player UID',p:[['80',1],['400',5],['800',10],['2000',25]]}],
+ store:[
+  {id:'er',n:'Elden Ring',i:'🗡️',c:['#e0b252','#6b4a12'],hot:1,p:[['Steam key',40,'PC']]},
+  {id:'cp',n:'Cyberpunk 2077',i:'🌆',c:['#fff04d','#ff2bd6'],p:[['Steam key',30,'PC']]},
+  {id:'gta',n:'GTA V',i:'🚗',c:['#3ddc84','#0b6b3a'],p:[['Rockstar key',15,'PC']]},
+  {id:'mc',n:'Minecraft',i:'⛏️',c:['#6ad04f','#2f7d1f'],hot:1,p:[['Java & Bedrock key',27,'PC'],['Android / iOS',7,'Mobile']]},
+  {id:'tr',n:'Terraria',i:'🌳',c:['#59c3ff','#2a6fd1'],p:[['Steam key',10,'PC'],['Android / iOS',5,'Mobile']]},
+  {id:'sv',n:'Stardew Valley',i:'🌾',c:['#ffd36b','#e08a1e'],p:[['Steam key',14,'PC'],['Android / iOS',5,'Mobile']]},
+  {id:'au',n:'Among Us',i:'🧑‍🚀',c:['#ff5a5a','#8a1c1c'],p:[['Steam key',5,'PC'],['Android / iOS',1,'Mobile']]},
+  {id:'re4',n:'Resident Evil 4',i:'🧟',c:['#8f9aa8','#2b2f36'],p:[['Steam key',40,'PC'],['iPhone / iPad',25,'Mobile']]}],
+ subs:[
+  {id:'nf',n:'Netflix',i:'🎬',c:['#ff3b3b','#7a0b0b'],hot:1,p:[['1 month',6],['3 months',17],['12 months',65]]},
+  {id:'sp',n:'Spotify Premium',i:'🎧',c:['#1ed760','#0b6b30'],p:[['1 month',4],['3 months',11],['12 months',42]]},
+  {id:'yt',n:'YouTube Premium',i:'▶️',c:['#ff4040','#a00000'],p:[['1 month',5],['3 months',14],['12 months',52]]},
+  {id:'dp',n:'Disney+',i:'🏰',c:['#3a6bff','#0a1f78'],p:[['1 month',5],['12 months',48]]},
+  {id:'pv',n:'Prime Video',i:'📦',c:['#2ec4ff','#0a5a8a'],p:[['1 month',4.5],['12 months',40]]},
+  {id:'cg',n:'AI Plus Plan',i:'🤖',c:['#b07cff','#4b1fa8'],p:[['1 month',20]]}]
+};
+var tab='games', plat='All', q='', cart=[], pk=null, pc='games', idx=-1, dark=matchMedia('(prefers-color-scheme: dark)').matches;
+var $=function(id){return document.getElementById(id)};
+var RATE=148; /* NPR per 1 USD – change this to update every price */
+var npr=function(n){return Math.round(n*RATE/5)*5};
+var P=function(k){return k[3]!=null?k[3]:npr(k[1])};
+var money=function(n){return 'Rs '+n.toLocaleString('en-IN')};
+var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
+var cats={games:'Game Top-ups',store:'Buy Games',subs:'Subscriptions'};
+
+var names=[]; Object.keys(D).forEach(function(c){D[c].forEach(function(p){names.push(p.i+' '+p.n)})});
+$('mt').innerHTML=names.concat(names).map(function(n){return '<span>'+n+'</span>'}).join('');
+
+function packsOf(c,p){return (c==='store'&&plat!=='All')?p.p.filter(function(k){return k[2]===plat}):p.p}
+
+function render(){
+  var h='', list=[];
+  if(q){
+    Object.keys(D).forEach(function(c){D[c].forEach(function(p){if(p.n.toLowerCase().indexOf(q)>-1)list.push([c,p])})});
+    h+='<p class="note">'+list.length+' result(s) for “'+esc(q)+'”</p>';
+  }else{
+    if(tab==='store'){
+      h+='<div class="chips">';
+      ['All','PC','Mobile'].forEach(function(c){h+='<button class="chip'+(c===plat?' on':'')+'" data-p="'+c+'">'+(c==='PC'?'🖥️ PC':c==='Mobile'?'📱 Mobile':'All platforms')+'</button>'});
+      h+='</div>';
+    }
+    D[tab].forEach(function(p){list.push([tab,p])});
+  }
+  h+='<div class="grid">';
+  list.forEach(function(e){
+    var c=e[0],p=e[1],ps=packsOf(c,p); if(!ps.length)return;
+    var low=Math.min.apply(null,ps.map(function(k){return P(k)}));
+    h+='<button class="card" data-c="'+c+'" data-id="'+p.id+'">'+(p.hot?'<span class="tag">🔥 Popular</span>':'')+'<div class="art" style="--a:'+p.c[0]+';--b:'+p.c[1]+'">'+ico(p)+'</div><b>'+p.n+'</b><small>'+(q?cats[c]+' · ':'')+'from '+money(low)+'</small></button>';
+  });
+  $('view').innerHTML=h+'</div>';
+}
+
+function modal(keep){
+  var p=pk,c=pc,g=c==='games';
+  var h='<div class="mh"><div class="art" style="--a:'+p.c[0]+';--b:'+p.c[1]+'">'+ico(p)+'</div><div><b style="font-size:19px">'+p.n+'</b><br><small style="color:var(--mute)">'+cats[c]+'</small></div><button class="x" id="mx" aria-label="Close">×</button></div><div class="packs">';
+  p.p.forEach(function(k,i){
+    h+='<button class="pack'+(i===idx?' on':'')+'" data-i="'+i+'"><b>'+(c==='store'?k[2]+' · ':'')+k[0]+(g?' '+p.u:'')+'</b><span>'+money(P(k))+'</span></button>';
+  });
+  h+='</div><label for="uid">'+(g?p.l:'Email for delivery')+'</label><input id="uid" '+(g?'':'type="email" ')+'placeholder="'+(g?'Enter your '+p.l:'you@example.com')+'" autocomplete="off" value="'+esc(keep||'')+'"><div class="err" id="err"></div><button class="add" id="addbtn">Add to cart</button>';
+  $('modal').innerHTML=h; $('modal').classList.add('on'); $('veil').classList.add('on');
+}
+function closeAll(){$('modal').classList.remove('on');$('drawer').classList.remove('on');$('veil').classList.remove('on')}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1800)}
+
+function upd(){
+  $('cnt').textContent=cart.length;
+  if(!cart.length){$('lines').innerHTML='<p style="color:var(--mute)">Your cart is empty.</p>';$('checkout').innerHTML='';return}
+  var t=0,h='';
+  cart.forEach(function(c,i){t+=c.price;h+='<div class="line"><div><b>'+esc(c.title)+'</b><small>'+esc(c.pack)+'</small><small>'+esc(c.target)+'</small></div><div>'+money(c.price)+'<br><button class="rm" data-rm="'+i+'">Remove</button></div></div>'});
+  $('lines').innerHTML=h;
+  $('checkout').innerHTML='<div class="total"><span>Total</span><span>'+money(t)+'</span></div><label for="nm">Full name</label><input id="nm" placeholder="Your name"><label for="em">Email (for your receipt)</label><input id="em" type="email" placeholder="you@example.com"><label for="pay">Payment method</label><select id="pay"><option>eSewa</option><option>Khalti</option><option>Mobile banking / ConnectIPS</option><option>Card</option></select><div class="err" id="cerr"></div><button class="add" id="paybtn">Pay '+money(t)+'</button>';
+}
+
+$('tabs').addEventListener('click',function(e){
+  var b=e.target.closest('.tab'); if(!b)return;
+  tab=b.dataset.t; q=''; $('sr').value='';
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===b)});
+  render();
+});
+$('sr').addEventListener('input',function(){q=this.value.trim().toLowerCase();render()});
+$('view').addEventListener('click',function(e){
+  var chip=e.target.closest('.chip'),card=e.target.closest('.card');
+  if(chip){plat=chip.dataset.p;render();return}
+  if(card){
+    pc=card.dataset.c; pk=D[pc].filter(function(p){return p.id===card.dataset.id})[0];
+    var ps=packsOf(pc,pk); idx=pc==='store'&&plat!=='All'?pk.p.indexOf(ps[0]):-1; modal();
+  }
+});
+$('modal').addEventListener('click',function(e){
+  var pack=e.target.closest('.pack');
+  if(pack){var v=$('uid').value;idx=+pack.dataset.i;modal(v);return}
+  if(e.target.id==='mx'){closeAll();return}
+  if(e.target.id==='addbtn'){
+    var v2=$('uid').value.trim(),er=$('err');
+    if(idx<0){er.textContent='Please choose a pack.';return}
+    if(!v2){er.textContent='Please fill in the field above.';return}
+    if(pc!=='games'&&v2.indexOf('@')<1){er.textContent='Enter a valid email.';return}
+    var k=pk.p[idx];
+    cart.push({title:pk.n,pack:(pc==='store'?k[2]+' · ':'')+k[0]+(pc==='games'?' '+pk.u:''),price:P(k),target:v2});
+    upd(); closeAll(); toast('Added to cart ✓');
+  }
+});
+$('cartbtn').addEventListener('click',function(){upd();$('drawer').classList.add('on');$('veil').classList.add('on')});
+$('cx').addEventListener('click',closeAll);
+$('veil').addEventListener('click',closeAll);
+$('drawer').addEventListener('click',function(e){
+  if(e.target.dataset.rm!==undefined){cart.splice(+e.target.dataset.rm,1);upd()}
+  if(e.target.id==='paybtn'){
+    var nm=$('nm').value.trim(), em=$('em').value.trim();
+    if(!nm){$('cerr').textContent='Please enter your name.';return}
+    if(em.indexOf('@')<1){$('cerr').textContent='Please enter a valid email.';return}
+    var ref='TH-'+Math.random().toString(36).slice(2,8).toUpperCase();
+    var ord={id:ref,name:nm,email:em,method:$('pay').value,items:cart.slice(),total:cart.reduce(function(s,c){return s+c.price},0),t:Date.now(),paid:0};saveOrder(ord);showPay(ord);
+    $('checkout').innerHTML=''; cart=[]; $('cnt').textContent=0;
+  }
+  if(e.target.id==='dn'){closeAll();upd()}
+  if(e.target.id==='paidbtn'){var o=orders.filter(function(x){return x.id===e.target.dataset.id})[0];if(!o)return;o.paid=Date.now();delete o.status;persist();$('lines').innerHTML='<div class="done"><div class="ico">🎉</div><h3>Payment received!</h3><p>Order <b>'+esc(o.id)+'</b> is on its way.</p>'+tl(o)+'<a class="add" style="display:block;text-decoration:none" href="'+esc(mailto(o.email,'Your TopUp Hub receipt – '+o.id,receipt(o)))+'">📧 Email my receipt</a><button class="add" id="trkgo" data-id="'+esc(o.id)+'">📦 Track this order</button></div>';mine()}
+  if(e.target.id==='trkgo'){closeAll();$('tid').value=e.target.dataset.id;track();$('track').scrollIntoView({behavior:'smooth'})}
+});
+var SUPPORT='support@topuphub.example', MERCHANT={name:'TopUp Hub',id:'TOPUPHUB-0001'}, NL=String.fromCharCode(10);
+var STEPS=['Order placed','Payment confirmed','Processing','Delivered'], orders=[];
+try{orders=JSON.parse(localStorage.getItem('th_orders')||'[]')}catch(e){orders=[]}
+function persist(){try{localStorage.setItem('th_orders',JSON.stringify(orders))}catch(e){}}
+function saveOrder(o){orders.unshift(o);persist()}
+function stage(o){if(o.status!=null)return o.status;if(!o.paid)return 0;var s=(Date.now()-o.paid)/1000;return s>40?3:s>20?2:1}
+function mailto(to,sub,body){return 'mailto:'+encodeURIComponent(to).replace('%40','@')+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)}
+function receipt(o){return 'TopUp Hub receipt'+NL+'Order: '+o.id+NL+'Name: '+o.name+NL+o.items.map(function(c){return '- '+c.title+' · '+c.pack+' · '+c.target+' · '+money(c.price)}).join(NL)+NL+'Total: '+money(o.total)+NL+'Paid via: '+o.method}
+function tl(o){var s=stage(o),h='<div class="steps">';STEPS.forEach(function(n,i){h+='<div class="st'+(i<=s?' on':'')+'"><i>'+(i<=s?'✓':i+1)+'</i>'+n+'</div>'});return h+'</div>'}
+function orderCard(o){var s=stage(o),msg=['Waiting for your payment','Payment received','Being prepared','Delivered – check your email or game account'][s];return '<div class="oc"><div class="oh"><b>'+esc(o.id)+'</b><span>'+money(o.total)+'</span></div><small>'+esc(o.items.map(function(c){return c.title+' – '+c.pack}).join(', '))+'</small>'+tl(o)+'<p class="ms">'+msg+'</p><a class="ml" href="'+esc(mailto(SUPPORT,'Order '+o.id,'Hi, I need help with order '+o.id))+'">✉️ Contact support</a><a class="ml" href="'+esc(mailto(o.email,'Your TopUp Hub receipt – '+o.id,receipt(o)))+'">📧 Email receipt</a></div>'}
+function track(){var id=$('tid').value.trim().toUpperCase(),o=orders.filter(function(x){return x.id===id})[0];$('tres').innerHTML=o?orderCard(o):(id?'<p class="note">No order found with that number on this device.</p>':'')}
+function mine(){$('mine').innerHTML=orders.length?'<h3>Your recent orders</h3>'+orders.slice(0,5).map(orderCard).join(''):''}
+function showPay(o){var h='<div class="done"><h3 style="margin:0 0 4px">Complete your payment</h3><p style="margin:0;color:var(--mute)">Order <b>'+esc(o.id)+'</b> · '+money(o.total)+'</p>',qr=o.method!=='Card';if(qr)h+='<div class="qrbox" id="qr"></div><p style="margin:8px 0 0">Scan with <b>'+esc(o.method)+'</b> and pay <b>'+money(o.total)+'</b> to <b>'+MERCHANT.name+'</b></p><small style="color:var(--mute)">Demo QR – replace with your real merchant QR.</small>';else h+='<p>Card payments need a payment gateway, which isn’t connected in this demo.</p>';h+='<button class="add" id="paidbtn" data-id="'+esc(o.id)+'">I’ve completed the payment</button></div>';$('lines').innerHTML=h;if(qr){try{new QRCode($('qr'),{text:'TOPUPHUB|'+MERCHANT.id+'|'+o.id+'|NPR '+o.total,width:180,height:180})}catch(e){$('qr').textContent='QR unavailable'}}}
+$('tbtn').addEventListener('click',track);
+$('tid').addEventListener('keydown',function(e){if(e.key==='Enter')track()});
+setInterval(function(){if($('tid').value.trim())track();mine()},5000);
+mine();
+var ADMIN_EMAILS=['you@example.com'], aTab='dash', aOK=false, aMail='', PO={};
+var ST_NAMES=['Awaiting payment','Payment confirmed','Processing','Delivered'];
+try{PO=JSON.parse(localStorage.getItem('th_prices')||'{}')}catch(e){PO={}}
+function savePO(){try{localStorage.setItem('th_prices',JSON.stringify(PO))}catch(e){}}
+var CP=[];try{CP=JSON.parse(localStorage.getItem('th_products')||'[]')}catch(e){CP=[]}
+function saveCP(){try{localStorage.setItem('th_products',JSON.stringify(CP))}catch(e){}}
+CP.forEach(function(x){if(D[x.cat])D[x.cat].push(x.p)});
+function applyPO(){Object.keys(D).forEach(function(c){D[c].forEach(function(p){p.p.forEach(function(k,i){var v=PO[c+':'+p.id+':'+i];k[3]=v!=null?v:(p.cust?k[4]:null)})})})}
+applyPO();
+function aDash(){var paid=orders.filter(function(o){return stage(o)>=1}),rev=paid.reduce(function(s,o){return s+o.total},0),c=function(l,v){return '<div class="stat"><small>'+l+'</small><b>'+v+'</b></div>'};return '<div class="sg">'+c('Orders',orders.length)+c('Paid orders',paid.length)+c('Revenue',money(rev))+c('Awaiting payment',orders.length-paid.length)+c('Delivered',orders.filter(function(o){return stage(o)===3}).length)+'</div><h3>Latest orders</h3>'+(orders.length?orders.slice(0,5).map(orderCard).join(''):'<p class="note">No orders yet.</p>')+'<p class="note">Showing orders placed in this browser (demo).</p>'}
+function aOrders(){if(!orders.length)return '<p class="note">No orders yet on this device.</p>';var h='<div class="tw"><table><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Method</th><th>Status</th><th></th></tr>';orders.forEach(function(o){var s=stage(o);h+='<tr><td><b>'+esc(o.id)+'</b><br><small>'+esc(new Date(o.t).toLocaleString())+'</small></td><td>'+esc(o.name)+'<br><small>'+esc(o.email)+'</small></td><td>'+esc(o.items.map(function(c){return c.title+' – '+c.pack+' ('+c.target+')'}).join('; '))+'</td><td>'+money(o.total)+'</td><td>'+esc(o.method)+'</td><td><select class="ast" data-id="'+esc(o.id)+'">'+ST_NAMES.map(function(n,i){return '<option value="'+i+'"'+(i===s?' selected':'')+'>'+n+'</option>'}).join('')+'</select></td><td><button class="rm" data-del="'+esc(o.id)+'">Delete</button></td></tr>'});return h+'</table></div>'}
+function aForm(){return '<div class="fc" style="margin-bottom:20px"><h3 style="margin-top:0">➕ Add a product</h3><label for="np-cat">Category</label><select id="np-cat"><option value="games">Game top-up</option><option value="store">Game to buy</option><option value="subs">Subscription</option></select><label for="np-name">Name</label><input id="np-name" placeholder="e.g. Clash of Clans"><label for="np-ico">Emoji icon</label><input id="np-ico" placeholder="🎮" maxlength="4"><label for="np-col">Card colour</label><input id="np-col" type="color" value="#7c4dff" style="height:42px;padding:4px"><label for="np-u">Currency name (top-ups only)</label><input id="np-u" placeholder="e.g. Gems"><label for="np-l">Customer ID field (top-ups only)</label><input id="np-l" placeholder="e.g. Player ID"><label for="np-plat">Platform (games to buy only)</label><select id="np-plat"><option>PC</option><option>Mobile</option></select><label for="np-packs">Packs – one per line: name | price in Rs</label><textarea id="np-packs" rows="4" style="width:100%;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit" placeholder="80 Gems | 150&#10;500 Gems | 800"></textarea><div class="err" id="np-err"></div><button class="add" id="addprod">Add product</button></div>'}
+function addProduct(){var cl=function(s){return s.replace(/[<>&"']/g,'')},g=function(i){return cl($(i).value.trim())},cat=g('np-cat'),name=g('np-name'),er=$('np-err'),packs=[];$('np-packs').value.split(String.fromCharCode(10)).forEach(function(l){var s=l.split('|'),pr=Math.round(parseFloat(s[1]));if(s[0]&&cl(s[0]).trim()&&pr>0)packs.push([cl(s[0]).trim(),0,cat==='store'?g('np-plat'):'',null,pr])});if(!name){er.textContent='Enter a product name.';return}if(!packs.length){er.textContent='Add at least one pack like: 80 Gems | 150';return}var col=g('np-col'),p={id:'c'+Date.now(),n:name,i:g('np-ico')||'🎁',c:[col,'color-mix(in srgb,'+col+' 55%,#000)'],cust:1,p:packs};if(cat==='games'){p.u=g('np-u')||'Credits';p.l=g('np-l')||'Player ID'}CP.push({cat:cat,p:p});saveCP();D[cat].push(p);applyPO();render();aRender();toast('Product added')}
+function delProduct(key){var s=key.split(':');D[s[0]]=D[s[0]].filter(function(p){return p.id!==s[1]});CP=CP.filter(function(x){return x.p.id!==s[1]});saveCP();render();aRender();toast('Product deleted')}
+function ico(p){return p.img&&p.img.indexOf('data:image/')===0?'<img class="pimg" src="'+p.img+'" alt="">':p.i}
+function loadImg(f){return new Promise(function(res,rej){var r=new FileReader();r.onerror=rej;r.onload=function(){var im=new Image();im.onerror=rej;im.onload=function(){var k=Math.min(1,160/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/webp',0.85))};im.src=r.result};r.readAsDataURL(f)})}
+async function addProductImg(){var f=$('np-img').files[0],er=$('np-err');window._img=null;if(f){try{window._img=await loadImg(f)}catch(x){er.textContent='Could not read that image.';return}}addProduct()}
+var npCat='games', CATN={games:'🎮 Game top-up',store:'🕹️ Game to buy',subs:'📺 Subscription'};
+function prow(){return '<div class="prow"><input class="pn" placeholder="Pack name, e.g. 80 Gems"><input class="pp" type="number" min="1" placeholder="Price (Rs)"><button class="rm" data-rmrow="1" aria-label="Remove">✕</button></div>'}
+function setNpCat(c){npCat=c;document.querySelectorAll('#np-chips .chip').forEach(function(b){b.classList.toggle('on',b.dataset.npc===c)});$('np-games').style.display=c==='games'?'':'none';$('np-store').style.display=c==='store'?'':'none'}
+function aForm(){var ch=Object.keys(CATN).map(function(c){return '<button class="chip'+(c===npCat?' on':'')+'" data-npc="'+c+'">'+CATN[c]+'</button>'}).join('');return '<div class="fc" style="margin-bottom:20px"><h3 style="margin-top:0">➕ Add a product</h3>'
++'<label>Where should it show in the store?</label><div class="chips" id="np-chips">'+ch+'</div>'
++'<label for="np-name">Product name</label><input id="np-name" placeholder="e.g. Clash of Clans">'
++'<label for="np-ico">Emoji icon</label><input id="np-ico" placeholder="🎮" maxlength="4">'
++'<label for="np-img">Or upload an icon image (replaces the emoji)</label><input id="np-img" type="file" accept="image/*">'
++'<label for="np-col">Card colour</label><input id="np-col" type="color" value="#7c4dff" style="height:42px;padding:4px">'
++'<div id="np-games"'+(npCat==='games'?'':' style="display:none"')+'><label for="np-u">Currency name</label><input id="np-u" placeholder="e.g. Gems"><label for="np-l">Customer ID field</label><input id="np-l" placeholder="e.g. Player ID"></div>'
++'<div id="np-store"'+(npCat==='store'?'':' style="display:none"')+'><label for="np-plat">Platform</label><select id="np-plat"><option>PC</option><option>Mobile</option></select></div>'
++'<label>Prices (add as many as you need)</label><div id="np-rows">'+prow()+prow()+prow()+'</div><button class="chip" id="addrow" type="button">+ Add another price</button>'
++'<label style="display:flex;gap:8px;align-items:center;margin-top:14px"><input id="np-hot" type="checkbox" style="width:auto">🔥 Mark as Popular</label>'
++'<div class="err" id="np-err"></div><button class="add" id="addprod">Add product</button></div>'}
+function addProduct(){var cl=function(s){return s.replace(/[<>&"']/g,'')},g=function(i){return cl($(i).value.trim())},cat=npCat,name=g('np-name'),er=$('np-err'),packs=[];document.querySelectorAll('#np-rows .prow').forEach(function(r){var n=cl(r.querySelector('.pn').value).trim(),pr=Math.round(parseFloat(r.querySelector('.pp').value));if(n&&pr>0)packs.push([n,0,cat==='store'?g('np-plat'):'',null,pr])});if(!name){er.textContent='Enter a product name.';return}if(!packs.length){er.textContent='Fill at least one price row (pack name and price).';return}var col=g('np-col'),p={id:'c'+Date.now(),n:name,i:g('np-ico')||'🎁',c:[col,'color-mix(in srgb,'+col+' 55%,#000)'],cust:1,p:packs};if($('np-hot').checked)p.hot=1;if(window._img){p.img=window._img;window._img=null}if(cat==='games'){p.u=g('np-u')||'Credits';p.l=g('np-l')||'Player ID'}CP.push({cat:cat,p:p});saveCP();D[cat].push(p);applyPO();render();aRender();toast('Added to '+CATN[cat])}
+function aProducts(){var h=aForm();Object.keys(D).forEach(function(c){h+='<h3>'+cats[c]+'</h3><div class="tw"><table><tr><th>Product</th><th>Pack</th><th>Price (Rs)</th><th></th></tr>';D[c].forEach(function(p){p.p.forEach(function(k,i){h+='<tr><td>'+ico(p)+' '+esc(p.n)+'</td><td>'+esc((k[2]?k[2]+' · ':'')+k[0]+(p.u?' '+p.u:''))+'</td><td><input class="apr" type="number" min="0" step="5" value="'+P(k)+'" data-k="'+c+':'+p.id+':'+i+'"></td><td>'+(p.cust&&i===0?'<button class="rm" data-delp="'+c+':'+p.id+'">Delete product</button>':'')+'</td></tr>'})});h+='</table></div>'});return h+'<button class="add" id="apreset" style="width:auto;padding:10px 20px">Reset all prices</button>'}
+async function adminLogin(){var er=$('aerr');er.textContent='Checking…';try{var u=await claude.use('user');if(!u){er.textContent='Admin sign-in only works when you open this page while signed in to your Claude account.';return}var me=await u.me(),em=(me.email||'').toLowerCase(),own=await u.isOwner(),ok=ADMIN_EMAILS.map(function(x){return x.toLowerCase()}).indexOf(em)>-1;if(own||(em&&ok)){aOK=true;aMail=em||'owner';aRender()}else er.textContent=(em||'This account')+' is not an admin.'}catch(x){er.textContent='Sign-in failed. Please try again.'}}
+function aRender(){var a=$('adm');if(location.hash!=='#admin'){a.classList.remove('on');return}a.classList.add('on');if(!aOK){a.innerHTML='<div class="alog"><h2 style="margin-top:0">🔐 Admin login</h2><p style="color:var(--mute)">Sign in with your account email to manage the store.</p><div class="err" id="aerr"></div><button class="add" id="alogin">✉️ Sign in with email</button><p><a class="ml" href="#">← Back to store</a></p></div>';return}var h='<div class="ahd"><h2>⚙️ Admin panel</h2><div><small style="color:var(--mute);margin-right:8px">'+esc(aMail)+'</small><a class="ml" href="#">← Store</a><button class="ib" id="alogout">Log out</button></div></div><div class="tabs">';[['dash','📊 Dashboard'],['ord','📦 Orders'],['prod','🏷️ Prices']].forEach(function(t){h+='<button class="tab'+(aTab===t[0]?' on':'')+'" data-at="'+t[0]+'">'+t[1]+'</button>'});a.innerHTML='<div class="aw">'+h+'</div>'+(aTab==='dash'?aDash():aTab==='ord'?aOrders():aProducts())+'</div>'}
+$('adm').addEventListener('click',function(e){var t=e.target;if(t.id==='alogin'){adminLogin()}else if(t.id==='alogout'){aOK=false;aRender()}else if(t.dataset.at){aTab=t.dataset.at;aRender()}else if(t.dataset.del){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Click again to delete';return}orders=orders.filter(function(o){return o.id!==t.dataset.del});persist();aRender();mine()}else if(t.dataset.npc){setNpCat(t.dataset.npc)}else if(t.id==='addrow'){$('np-rows').insertAdjacentHTML('beforeend',prow())}else if(t.dataset.rmrow){var rr=t.closest('.prow');if(document.querySelectorAll('#np-rows .prow').length>1)rr.remove()}else if(t.id==='addprod'){addProductImg()}else if(t.dataset.delp){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Click again to delete';return}delProduct(t.dataset.delp)}else if(t.id==='apreset'){PO={};savePO();applyPO();render();aRender();toast('Prices reset')}});
+$('adm').addEventListener('change',function(e){var t=e.target;if(t.classList.contains('ast')){var o=orders.filter(function(x){return x.id===t.dataset.id})[0];if(!o)return;var s=+t.value;o.status=s;if(s>0&&!o.paid)o.paid=Date.now();if(s===0)o.paid=0;persist();toast('Status updated');mine();track()}if(t.classList.contains('apr')){PO[t.dataset.k]=Math.max(0,Math.round(+t.value||0));savePO();applyPO();render();toast('Price saved')}});
+
+window.addEventListener('hashchange',aRender);
+aRender();
+$('theme').textContent=dark?'☀️':'🌙';
+$('theme').addEventListener('click',function(){dark=!dark;document.documentElement.dataset.theme=dark?'dark':'light';this.textContent=dark?'☀️':'🌙'});
+render(); upd();
+</script>
+</body>
+</html>
